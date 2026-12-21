@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon Panier – Yassin Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+table{width:100%;border-collapse:collapse}
+th{background:#f1f4fc;padding:12px;font-size:14px}
+td{padding:12px;text-align:center;border-bottom:1px solid #eef1f9;font-size:15px}
+.pr{display:flex;align-items:center;gap:12px;text-align:left;font-weight:600}
+.pr .im{width:56px;height:56px;border-radius:10px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden}
+.pr small{display:block;font-weight:400;color:#7d89b3}
+.q button{width:28px;height:28px;border-radius:8px;border:2px solid #dbe3f7;background:#fff;cursor:pointer}
+.q span{display:inline-block;width:30px}
+.del{background:var(--red);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.total{text-align:right;font-size:22px;font-weight:700;margin:20px 0}.total span{color:var(--yellow);font-size:28px;font-weight:800;margin-left:10px}
+.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px;color:#7d89b3}
+#ok{display:none;text-align:center;padding:30px}
+#checkout{display:none;margin-top:20px}
+.field{margin-bottom:14px}.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input.err{border-color:var(--red)}.error{color:var(--red);font-size:13px;min-height:16px;margin-top:3px}
+.cod{background:#eaf8f0;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<div id="hdr"></div>
+<div class="wrap">
+  <h1 class="page">🛒 Mon Panier</h1>
+  <div class="box" id="cartBox">
+    <div style="overflow-x:auto"><table><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="total">Total : <span id="total">0 MAD</span></div>
+    <div class="actions">
+      <button class="btn outline" id="clear">🗑 Vider le panier</button>
+      <button class="btn navy" id="order">🛒 Passer la commande →</button>
+    </div>
+  </div>
+  <form class="box" id="checkout" novalidate>
+    <h2 style="margin-bottom:14px">Vos informations de livraison</h2>
+    <div class="cod">💵 Paiement à la livraison : vous payez en espèces à la réception.</div>
+    <div class="two">
+      <div class="field"><label for="cn">Nom complet</label><input id="cn" placeholder="Votre nom"><div class="error" id="e_cn"></div></div>
+      <div class="field"><label for="cp">Téléphone</label><input id="cp" type="tel" placeholder="06 00 00 00 00"><div class="error" id="e_cp"></div></div>
+    </div>
+    <div class="field"><label for="cv">Ville</label><input id="cv" placeholder="Casablanca"><div class="error" id="e_cv"></div></div>
+    <div class="field"><label for="ca">Adresse</label><input id="ca" placeholder="Quartier, rue, numéro"><div class="error" id="e_ca"></div></div>
+    <button class="btn navy" type="submit">✅ Confirmer la commande</button>
+  </form>
+  <div class="box" id="ok"><h2>✅ Merci pour votre commande !</h2><p style="margin:10px 0 20px">WhatsApp va s&#39;ouvrir avec votre commande : appuyez sur <b>Envoyer</b> pour que nous la recevions. Si rien ne s&#39;ouvre, appuyez sur le bouton vert.</p><a class="btn" id="waSend" target="_blank" rel="noopener" style="background:#25d366;color:#fff">💬 Envoyer ma commande sur WhatsApp</a> <a class="btn outline" href="index.html">Retour à l'accueil</a></div>
+</div>
+<script src="app.js"></script><script src="site.js"></script>
+<script>
+layout('');
+function render(){
+  const c=getCart(), rows=document.getElementById('rows');
+  rows.innerHTML = c.length ? '' : '<tr><td colspan="5" class="empty">Votre panier est vide. <a href="garcons.html" style="color:var(--blue)">Voir la collection</a></td></tr>';
+  c.forEach((it,i)=>{ const tr=document.createElement('tr');
+    tr.innerHTML=`<td><div class="pr"><div class="im">${pic(it.image,it.emoji||'👕')}</div><div>${it.name}<small>Taille ${it.size||'-'}</small></div></div></td>
+    <td>${it.price} MAD</td>
+    <td class="q"><button data-a="-">−</button><span>${it.qty}</span><button data-a="+">+</button></td>
+    <td>${it.price*it.qty} MAD</td><td><button class="del">🗑</button></td>`;
+    tr.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{ it.qty=Math.max(1,it.qty+(b.dataset.a==='+'?1:-1)); store.set('cart',c); render(); });
+    tr.querySelector('.del').onclick=()=>{ c.splice(i,1); store.set('cart',c); render(); };
+    rows.appendChild(tr); });
+  document.getElementById('total').textContent=cartTotal()+' MAD'; updateBadge();
+}
+document.getElementById('clear').onclick=()=>{ store.set('cart',[]); render(); };
+const checkout=document.getElementById('checkout');
+document.getElementById('order').onclick=()=>{
+  if(!getCart().length) return;
+  checkout.style.display='block'; checkout.scrollIntoView({behavior:'smooth'});
+};
+function err(id,msg){ document.getElementById('e_'+id).textContent=msg; document.getElementById(id).classList.toggle('err',!!msg); }
+checkout.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v={n:cn.value.trim(),p:cp.value.replace(/[\s.-]/g,''),v:cv.value.trim(),a:ca.value.trim()};
+  let ok=true;
+  err('cn',v.n?'':'Entrez votre nom.'); if(!v.n) ok=false;
+  const phoneOk=/^(0|\+212|00212)[5-7]\d{8}$/.test(v.p);
+  err('cp',phoneOk?'':'Numéro invalide (ex : 0612345678).'); if(!phoneOk) ok=false;
+  err('cv',v.v?'':'Entrez votre ville.'); if(!v.v) ok=false;
+  err('ca',v.a.length>=5?'':'Entrez votre adresse.'); if(v.a.length<5) ok=false;
+  if(!ok||!getCart().length) return;
+  const cart=getCart(), total=cartTotal(), orders=store.get('orders',[]), d=new Date();
+  const order={id:1006+orders.length,date:d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}),total,status:'En cours',client:v,items:cart};
+  orders.unshift(order); store.set('orders',orders); store.set('cart',[]);
+  const lines=cart.map(i=>`- ${i.name} (taille ${i.size||'-'}) x${i.qty} = ${i.price*i.qty} MAD`).join('\n');
+  const msg=`Bonjour Yassin Shop 👋\nNouvelle commande #${order.id}\n${lines}\nTotal : ${total} MAD\n\nNom : ${v.n}\nTéléphone : ${v.p}\nVille : ${v.v}\nAdresse : ${v.a}\nPaiement : à la livraison`;
+  const waUrl='https://wa.me/'+((window.YS&&YS.whatsapp)||'212697766098')+'?text='+encodeURIComponent(msg);
+  document.getElementById('waSend').href=waUrl;
+  document.getElementById('cartBox').style.display='none'; checkout.style.display='none'; document.getElementById('ok').style.display='block'; updateBadge();
+  // On ouvre WhatsApp tout de suite avec la commande : le client n'a plus qu'à appuyer sur « Envoyer »
+  setTimeout(()=>{ window.location.href = waUrl; }, 400);
+});
+render();
+</script></body></html>

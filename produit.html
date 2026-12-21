@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produit – Yassin Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.prod{display:grid;grid-template-columns:80px 1fr 1fr;gap:24px;align-items:start}
+.thumbs{display:flex;flex-direction:column;gap:12px}
+.thumb{height:80px;border-radius:12px;background:#fff;border:2px solid #dbe3f7;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px}
+.thumb.on{border-color:var(--blue)}
+.main{height:420px;border-radius:20px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:120px;overflow:hidden}
+.main img{max-width:100%;max-height:100%;object-fit:contain}
+.info h1{font-size:34px;font-weight:800}
+.price{font-size:40px;font-weight:800;color:var(--yellow);margin:6px 0}
+.stars{color:var(--yellow);font-size:22px;margin-bottom:12px}.stars span{color:var(--navy);font-size:15px;margin-left:6px}
+.desc{line-height:1.6;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:600}
+.size{padding:6px 14px;border-radius:8px;border:none;background:#e7edfb;font-family:inherit;font-weight:600;cursor:pointer;color:var(--navy)}
+.size.on{background:var(--navy);color:#fff}
+.qty button{width:32px;height:32px;border-radius:8px;border:2px solid #dbe3f7;background:#fff;font-size:18px;cursor:pointer}
+.qty span{display:inline-block;width:34px;text-align:center}
+.info .btn{margin-bottom:12px}
+#msg{color:var(--green);font-weight:600;min-height:22px}
+@media(max-width:800px){.prod{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.thumb{width:80px}}
+</style></head><body>
+<div id="hdr"></div>
+<div class="wrap"><div class="box"><div class="prod">
+  <div class="thumbs" id="thumbs"></div>
+  <div class="main" id="main"></div>
+  <div class="info">
+    <h1 id="name" dir="auto"></h1><div class="price" id="price"></div>
+    <p class="desc" id="desc">Un vêtement confortable et tendance pour vos enfants. Parfait pour l'école et les sorties.</p>
+    <div class="row" style="flex-wrap:wrap">Taille : <span id="sizes" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+    <p style="margin-bottom:14px"><a href="#" id="guideLink" style="color:var(--blue);font-weight:600">📏 Guide des tailles</a></p>
+    <table id="guide" style="display:none;width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px"><tr style="background:#f1f4fc"><th style="padding:6px">Taille</th><th>Âge</th><th>Hauteur</th></tr>
+      <tr><td align="center">2-4</td><td align="center">2 à 4 ans</td><td align="center">92 – 104 cm</td></tr><tr><td align="center">4-6</td><td align="center">4 à 6 ans</td><td align="center">104 – 116 cm</td></tr>
+      <tr><td align="center">6-8</td><td align="center">6 à 8 ans</td><td align="center">116 – 128 cm</td></tr><tr><td align="center">8-10</td><td align="center">8 à 10 ans</td><td align="center">128 – 140 cm</td></tr>
+      <tr><td align="center">10-12</td><td align="center">10 à 12 ans</td><td align="center">140 – 152 cm</td></tr><tr><td align="center">12-14</td><td align="center">12 à 14 ans</td><td align="center">152 – 164 cm</td></tr></table>
+    <div class="row qty">Quantité : <button id="minus">−</button><span id="q">1</span><button id="plus">+</button></div>
+    <button class="btn full" id="add">🛒 Ajouter au panier</button>
+    <button class="btn navy full" id="buy">Commander maintenant →</button>
+    <button class="btn outline full" id="waOrder">💬 Commander sur WhatsApp</button>
+    <div id="msg"></div>
+  </div>
+</div></div></div>
+<script src="app.js"></script><script src="site.js"></script>
+<script>
+layout('');
+const p = new URLSearchParams(location.search), cat = PRODUCTS[p.get('c')] ? p.get('c') : 'garcons';
+const idx = Math.min(Math.max(parseInt(p.get('i'))||0,0),7);
+
+// ══════ CATALOGUE : change ici le nom, le prix et l'image de chaque produit ══════
+// L'ordre (1 → 8) correspond au numéro "i" de chaque carte (i = 0 → 7)
+// Images : images/filles/1.jpeg → 8.jpeg  et  images/garcons/1.jpeg → 8.jpeg
+const CATALOGUE = {
+  filles: [
+    { name: "ترينغ بيج بحبال وردية", price: 279, image: "images/fille1.jpeg" },  // 1
+    { name: "فستان كروشيه جملي بكاب", price: 249, image: "images/fille2.jpeg" },  // 2
+    { name: "صديري فرو أسود + فستان تويد", price: 329, image: "images/fille3.jpeg" },  // 3
+    { name: "بوليرو فرو بيج وفستان نجوم + حقيبة", price: 359, image: "images/fille4.jpeg" },  // 4
+    { name: "بوليرو فرو أسود وفستان مربعات + حقيبة", price: 159, image: "images/fille5.jpeg" },  // 5
+    { name: "كنزة فرو عنابي وبنطال مضلع", price: 119, image: "images/fille6.jpeg" },  // 6
+    { name: "صديري فرو أزرق وكنزة وتنورة", price: 99, image: "images/fille7.jpeg" },  // 7
+    { name: "كنزة مخططة بياقة ورباط", price: 59, image: "images/fille8.jpeg" }  // 8
+  ],
+  garcons: [
+    { name: 'ترينغ أسود "BOSS"',              price: 299, image: "images/garcons/1.jpeg" },  // 1
+    { name: 'ترينغ رمادي "FREEDOM"',          price: 349, image: "images/garcons/2.jpeg" },  // 2
+    { name: 'ترينغ مخملي أحمر وكحلي "Play"',  price: 399, image: "images/garcons/3.jpeg" },  // 3
+    { name: "كنزة رمادية بسحاب (Polo)",       price: 449, image: "images/garcons/4.jpeg" },  // 4
+    { name: 'ترينغ بني "Nike Air"',           price: 129, image: "images/garcons/5.jpeg" },  // 5
+    { name: "صديري منفوخ كحلي",               price: 199, image: "images/garcons/6.jpeg" },  // 6
+    { name: "دودون بيج خفيف",                 price: 229, image: "images/garcons/7.jpeg" },  // 7
+    { name: "دودون أسود بقبعة",               price: 89,  image: "images/garcons/8.jpeg" }   // 8
+  ]
+};
+const prod = CATALOGUE[cat][idx];
+// La carte cliquée (garcons.html / filles.html) envoie son nom, son prix et son image : on les utilise en priorité.
+// Le CATALOGUE ci-dessus sert seulement de valeurs de secours.
+const name = p.get('n') || prod.name, price = parseInt(p.get('p'), 10) || prod.price, customImg = p.get('img') || prod.image;
+const emoji = cat==='garcons' ? '👕' : '👗', img = customImg || `images/${cat}/${idx+1}.jpeg`;
+document.title = name + ' – Yassin Shop';
+document.getElementById('name').textContent = name;
+document.getElementById('price').textContent = price + ' MAD';
+// Galerie : 3 miniatures (même image par défaut, remplace par img-2 / img-3 si tu veux)
+const main = document.getElementById('main'), thumbs = document.getElementById('thumbs');
+const views = [img, img, img];
+function show(i){ main.classList.remove('ph'); main.innerHTML = pic(views[i], emoji);
+  [...thumbs.children].forEach((t,k)=>t.classList.toggle('on',k===i)); }
+views.forEach((v,i)=>{ const t=document.createElement('div'); t.className='thumb'; t.innerHTML=pic(v,emoji); t.onclick=()=>show(i); thumbs.appendChild(t); });
+show(0);
+let size='2-4', qty=1;
+const sizesEl=document.getElementById('sizes');
+['2-4','4-6','6-8','8-10','10-12','12-14'].forEach(s=>{ const b=document.createElement('button'); b.className='size'+(s===size?' on':''); b.textContent=s;
+  b.onclick=()=>{ size=s; [...sizesEl.children].forEach(x=>x.classList.toggle('on',x===b)); }; sizesEl.appendChild(b); });
+const q=document.getElementById('q');
+document.getElementById('minus').onclick=()=>{ if(qty>1) q.textContent=--qty; };
+document.getElementById('plus').onclick=()=>{ q.textContent=++qty; };
+const item=()=>({id:cat+'-'+idx,name,price,size,qty,image:img,emoji});
+document.getElementById('add').onclick=()=>{ addItem(item()); document.getElementById('msg').textContent='✓ Ajouté au panier'; };
+document.getElementById('guideLink').onclick=e=>{ e.preventDefault(); const g=document.getElementById('guide'); g.style.display=g.style.display==='none'?'table':'none'; };
+// Commander par WhatsApp : numéro 0697766098 (format international 212697766098)
+const WA_NUMBER = '212697766098';
+document.getElementById('waOrder').onclick=()=>{
+  const msg = `Bonjour Yassin Shop 👋\nJe veux commander :\n- ${name}\n- Taille : ${size}\n- Quantité : ${qty}\n- Total : ${price*qty} MAD\nPaiement à la livraison.`;
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+};
+document.getElementById('buy').onclick=()=>{ addItem(item()); location.href='panier.html'; };
+</script></body></html>

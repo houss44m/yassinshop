@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassin Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1f55;
+  --navy2:#1b3a8f;
+  --blue:#2f6fe4;
+  --yellow:#ffc928;
+  --pink:#f9b8d0;
+  --pink-dark:#e86aa0;
+  --bg:#ffffff;
+  --text:#0d1f55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+
+/* NAVBAR */
+header{background:linear-gradient(90deg,#0d1f55,#142a6e);display:flex;align-items:center;justify-content:space-between;padding:14px 40px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;color:#fff}
+.logo span{color:var(--yellow)}
+.logo .crown{font-size:30px}
+nav{display:flex;gap:10px;align-items:center}
+nav a{color:#fff;font-weight:500;padding:7px 16px;border-radius:20px;font-size:15px;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a.active{background:var(--yellow);color:var(--navy);font-weight:700}
+.cart{position:relative;font-size:26px;color:#fff;cursor:pointer}
+.cart b{position:absolute;top:-8px;right:-10px;background:var(--yellow);color:var(--navy);font-size:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* HERO */
+.hero{background:linear-gradient(120deg,#fdf3f8 0%,#e8efff 55%,#cfdcff 100%);display:flex;align-items:center;justify-content:space-between;padding:50px 60px 0;min-height:380px;position:relative;overflow:hidden}
+.hero-text{max-width:480px;padding-bottom:50px;z-index:2}
+.hero h1{font-size:50px;font-weight:800;line-height:1.05;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero p{font-size:19px;line-height:1.5;margin-bottom:22px}
+.btn-yellow{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:700;padding:11px 22px;border-radius:25px;font-size:15px;box-shadow:0 6px 14px rgba(255,201,40,.4);transition:.2s;border:none;cursor:pointer;font-family:inherit}
+.btn-yellow:hover{transform:translateY(-2px)}
+.hero-photos{height:330px;align-self:flex-end}
+.photo{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.photo img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+.ph{font-size:150px;line-height:1}
+.hero-photos img{height:100%;display:block}
+.deco{position:absolute;font-size:34px;color:var(--blue);opacity:.7}
+
+/* COLLECTIONS */
+.collections{padding:35px 40px 45px;text-align:center}
+.title{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:28px}
+.title h2{font-size:28px;font-weight:800}
+.title::before,.title::after{content:"";width:90px;height:3px;background:var(--yellow);border-radius:3px}
+.cards{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+.card{flex:1 1 340px;max-width:480px;height:170px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;text-align:left;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.12);transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.card.boys{background:linear-gradient(120deg,#1e55c9,#5a98f0);color:#fff}
+.card.girls{background:linear-gradient(120deg,#f8b8d2,#fde0ec);color:var(--navy)}
+.card h3{font-size:30px;font-weight:800;margin-bottom:4px}
+.card p{font-size:15px;margin-bottom:14px}
+.card .btn-yellow{padding:8px 18px;font-size:14px}
+.card .photo{height:140px;width:130px;border-radius:18px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.card .photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .photo .ph{font-size:110px}
+.card .heart{position:absolute;font-size:26px;right:20px;top:20px;opacity:.6}
+
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px;font-size:14px}
+
+@media(max-width:800px){
+  header{padding:12px 16px;flex-wrap:wrap;gap:10px}
+  nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+  .hero{flex-direction:column;padding:30px 20px 0;text-align:center}
+  .hero h1{font-size:38px}
+  .hero-photos{height:260px}
+  .ph{font-size:100px}
+  .title::before,.title::after{width:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#"><span class="crown">👑</span>Yassin <span>Shop</span></a>
+  <nav>
+    <a href="index.html" class="active">Accueil</a>
+    <a href="garcons.html">Garçons</a>
+    <a href="filles.html">Filles</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="cart" id="cart">🛒<b id="cartCount">0</b></div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Mode Enfants<br>avec <em>Style !</em></h1>
+    <p>Découvrez notre nouvelle collection pour garçons et filles</p>
+    <a href="garcons.html" class="btn-yellow">Voir la Collection →</a>
+  </div>
+  <div class="hero-photos">
+    <img src="images/hero-enfants.png" alt="Garçon et fille avec lunettes">
+  </div>
+</section>
+
+<section class="collections">
+  <div class="title"><h2>Nos Collections</h2></div>
+  <div class="cards">
+    <div class="card boys">
+      <div>
+        <h3>Garçons</h3>
+        <p>Style &amp; Confort</p>
+        <a href="garcons.html" class="btn-yellow">Découvrir →</a>
+      </div>
+      <div class="photo"><img src="images/garcon.png" alt="Collection garçons"></div>
+      <span class="heart">♡</span>
+    </div>
+    <div class="card girls">
+      <div>
+        <h3>Filles</h3>
+        <p>Douceur &amp; Élégance</p>
+        <a href="filles.html" class="btn-yellow">Découvrir →</a>
+      </div>
+      <div class="photo"><img src="images/fille.png" alt="Collection filles"></div>
+      <span class="heart">♡</span>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Yassin Shop – Tous droits réservés</footer>
+
+<script>
+// Compteur du panier (sauvegardé en mémoire de la page)
+try { const c = JSON.parse(localStorage.getItem('cart') || '[]'); document.getElementById('cartCount').textContent = c.reduce((s,i)=>s+i.qty,0); } catch(e){}
+document.getElementById('cart').addEventListener('click', () => {
+  window.location.href = 'panier.html';
+});
+
+// Lien actif dans la navbar
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>

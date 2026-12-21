@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection Garçons – Yassin Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1f55;--yellow:#ffc928;--blue:#2f6fe4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--navy);background:#f5f7fd}
+a{text-decoration:none;color:inherit}
+header{background:linear-gradient(90deg,#0d1f55,#142a6e);display:flex;align-items:center;justify-content:space-between;padding:14px 40px;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;color:#fff}
+.logo span{color:var(--yellow)}
+nav{display:flex;gap:10px;align-items:center}
+nav a{color:#fff;font-weight:500;padding:7px 16px;border-radius:20px;font-size:15px;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a.active{background:var(--yellow);color:var(--navy);font-weight:700}
+.cart{position:relative;font-size:26px;color:#fff;cursor:pointer}
+.cart b{position:absolute;top:-8px;right:-10px;background:var(--yellow);color:var(--navy);font-size:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+.banner{background:linear-gradient(110deg,#1e55c9,#5a98f0);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:40px 60px 0;min-height:190px;overflow:hidden}
+.banner h1{font-size:44px;font-weight:800;margin-bottom:10px}
+.crumb{font-size:18px;padding-bottom:36px}
+.crumb a:hover{text-decoration:underline}
+.crumb .cur{color:var(--yellow);font-weight:600}
+.banner img{height:150px;border-radius:18px 18px 0 0;display:block}
+
+.grid{max-width:1250px;margin:30px auto 50px;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{background:#fff;border-radius:20px;padding:16px 16px 20px;text-align:center;box-shadow:0 8px 22px rgba(13,31,85,.1);transition:.25s}
+.product:hover{transform:translateY(-5px)}
+.pimg{height:210px;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:center;margin-bottom:12px;border-radius:14px;background:linear-gradient(160deg,#eef3ff,#dfe8ff);overflow:hidden}
+.pimg img{max-width:100%;max-height:100%;object-fit:contain}
+.placeholder{font-size:64px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.placeholder small{font-size:12px;font-family:inherit;color:#7d89b3;text-align:center;line-height:1.4}
+.pimg.empty{border:2px dashed #b9c6ea}
+.product h3{font-size:16px;font-weight:600;margin-bottom:4px}
+.price{font-weight:700;font-size:17px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--yellow);color:var(--navy);font-weight:700;font-size:13px;padding:9px 14px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;width:100%;transition:.2s}
+.btn:hover{filter:brightness(1.05)}
+.btn.added{background:#2fbf71;color:#fff}
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px;font-size:14px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){header{padding:12px 16px;flex-wrap:wrap;gap:10px}nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}.banner{padding:30px 20px 0}.banner h1{font-size:30px}.banner img{height:110px}}
+@media(max-width:480px){.grid{gap:12px;padding:0 12px}.pimg{height:150px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">👑 Yassin <span>Shop</span></a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="garcons.html" class="active">Garçons</a>
+    <a href="filles.html">Filles</a>
+    <a href="apropos.html">À propos</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="cart" onclick="location.href='panier.html'">🛒<b id="cartCount">0</b></div>
+</header>
+
+<section class="banner">
+  <div>
+    <h1>Collection Garçons</h1>
+    <div class="crumb"><a href="index.html">Accueil</a> &nbsp;&gt;&nbsp; <span class="cur">Garçons</span></div>
+  </div>
+  <img src="images/garcon.png" alt="Garçons">
+</section>
+
+<!-- Images : images/garcons/1.jpeg → 8.jpeg  (le numéro = data-i + 1) -->
+<main class="grid">
+  <!-- ══════ MODÈLE 1 ══════ : le nom (h3), le prix et l'image se changent ici ; la page produit les reprend automatiquement -->
+  <article class="product" data-cat="garcons" data-i="0" data-price="179">
+    <a class="pimg" href="produit.html?c=garcons&i=0" data-slot="images/garcons/1.jpeg">
+      <img src="images/garcon.jpeg" alt="ترينغ أسود &quot;BOSS&quot;" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=0"><h3 dir="auto">ترينغ أسود "BOSS"</h3></a>
+    <div class="price">179 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 2 ══════ -->
+  <article class="product" data-cat="garcons" data-i="1" data-price="189">
+    <a class="pimg" href="produit.html?c=garcons&i=1" data-slot="images/garcons/2.jpeg">
+      <img src="images/garcon1.jpeg" alt="ترينغ رمادي &quot;FREEDOM&quot;" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=1"><h3 dir="auto">ترينغ رمادي "FREEDOM"</h3></a>
+    <div class="price">189 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 3 ══════ -->
+  <article class="product" data-cat="garcons" data-i="2" data-price="399">
+    <a class="pimg" href="produit.html?c=garcons&i=2" data-slot="images/garcons/3.jpeg">
+      <img src="images/garcon3.jpeg" alt="ترينغ مخملي أحمر وكحلي &quot;Play&quot;" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=2"><h3 dir="auto">ترينغ مخملي أحمر وكحلي "Play"</h3></a>
+    <div class="price">179 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 4 ══════ -->
+  <article class="product" data-cat="garcons" data-i="3" data-price="449">
+    <a class="pimg" href="produit.html?c=garcons&i=3" data-slot="images/garcons/4.jpeg">
+      <img src="images/garcon7.jpeg" alt="كنزة رمادية بسحاب (Polo)" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=3"><h3 dir="auto">كنزة رمادية بسحاب (Polo)</h3></a>
+    <div class="price">129 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 5 ══════ -->
+  <article class="product" data-cat="garcons" data-i="4" data-price="129">
+    <a class="pimg" href="produit.html?c=garcons&i=4" data-slot="images/garcons/5.jpeg">
+      <img src="images/garcon8.jpeg" alt="ترينغ بني &quot;Nike Air&quot;" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=4"><h3 dir="auto">ترينغ بني "Nike Air"</h3></a>
+    <div class="price">199 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 6 ══════ -->
+  <article class="product" data-cat="garcons" data-i="5" data-price="199">
+    <a class="pimg" href="produit.html?c=garcons&i=5" data-slot="images/garcons/6.jpeg">
+      <img src="images/garcon6.jpeg" alt="صديري منفوخ كحلي" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=5"><h3 dir="auto">صديري منفوخ كحلي</h3></a>
+    <div class="price">229 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 7 ══════ -->
+  <article class="product" data-cat="garcons" data-i="6" data-price="229">
+    <a class="pimg" href="produit.html?c=garcons&i=6" data-slot="images/garcons/7.jpeg">
+      <img src="images/garcon4.jpeg" alt="دودون بيج خفيف" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=6"><h3 dir="auto">دودون بيج خفيف</h3></a>
+    <div class="price">249 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+  <!-- ══════ MODÈLE 8 ══════ -->
+  <article class="product" data-cat="garcons" data-i="7" data-price="89">
+    <a class="pimg" href="produit.html?c=garcons&i=7" data-slot="images/garcons/8.jpeg">
+      <img src="images/garcon5.jpeg" alt="دودون أسود بقبعة" onerror="imgFail(this)">
+    </a>
+    <a href="produit.html?c=garcons&i=7"><h3 dir="auto">دودون أسود بقبعة</h3></a>
+    <div class="price">249 MAD</div>
+    <button class="btn" type="button">🛒 Ajouter au panier</button>
+  </article>
+</main>
+<footer>© 2026 Yassin Shop – Tous droits réservés</footer>
+
+<script>
+// Si une image est absente, on essaie .jpg / .jpeg / .webp puis on montre l'emplacement vide
+function imgFail(img) {
+  const exts = ['png', 'jpg', 'jpeg', 'webp'];
+  const m = img.src.match(/\.(png|jpg|jpeg|webp)$/i);
+  const k = m ? exts.indexOf(m[1].toLowerCase()) : exts.length;
+  if (k < exts.length - 1) { img.src = img.src.replace(/\.\w+$/, '.' + exts[k + 1]); return; }
+  img.onerror = null;
+  const box = img.parentElement;
+  box.innerHTML = '<div class="placeholder">👕<small>Mets ton image ici<br>' + box.dataset.slot + '</small></div>';
+  box.classList.add('empty');
+}
+
+// Panier (localStorage, protégé par try/catch)
+function getCart(){ try { return JSON.parse(localStorage.getItem('cart') || '[]'); } catch(e){ return []; } }
+function saveCart(c){ try { localStorage.setItem('cart', JSON.stringify(c)); } catch(e){} }
+function updateBadge(){ document.getElementById('cartCount').textContent = getCart().reduce((s,i)=>s+i.qty,0); }
+// Les infos viennent du HTML visible de chaque carte (nom, prix, image) : modifie-les directement dans les cartes
+function info(card) {
+  const img = card.querySelector('img');
+  return {
+    cat: card.dataset.cat, i: card.dataset.i,
+    name: card.querySelector('h3').textContent.trim(),
+    price: parseInt(card.querySelector('.price').textContent, 10) || 0,
+    img: card.dataset.img || (img ? img.getAttribute('src') : '')
+  };
+}
+document.querySelectorAll('.product').forEach(card => {
+  const img = card.querySelector('img');
+  if (img) card.dataset.img = img.getAttribute('src');   // chemin d'origine de l'image
+  const d = info(card);
+  const url = 'produit.html?c=' + d.cat + '&i=' + d.i + '&n=' + encodeURIComponent(d.name) + '&p=' + d.price + '&img=' + encodeURIComponent(d.img);
+  card.querySelectorAll('a').forEach(a => a.href = url);   // la page produit affiche le même nom, prix et image
+
+  card.querySelector('.btn').addEventListener('click', e => {
+    const btn = e.currentTarget, x = info(card), id = x.cat + '-' + x.i;
+    const cart = getCart();
+    const found = cart.find(it => it.id === id && it.size === '2-4');
+    if (found) { found.name = x.name; found.price = x.price; found.qty++; }
+    else cart.push({id: id, name: x.name, price: x.price, image: x.img, size: '2-4', emoji: '👕', qty: 1});
+    saveCart(cart); updateBadge();
+    btn.textContent = '✓ Ajouté'; btn.classList.add('added');
+    setTimeout(() => { btn.textContent = '🛒 Ajouter au panier'; btn.classList.remove('added'); }, 1200);
+  });
+});
+updateBadge();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
